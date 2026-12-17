@@ -1,0 +1,686 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{iftex}
+
+% =====================================================================
+% TYPOGRAPHY: Space Grotesk + JetBrains Mono (Matching SDA House Style)
+% =====================================================================
+\ifxetex
+  \usepackage{fontspec}
+  \setmainfont[Path=fonts/, UprightFont=SpaceGrotesk.ttf, BoldFont=SpaceGrotesk.ttf, AutoFakeBold=1.8]{SpaceGrotesk}
+  \setmonofont[Path=fonts/, UprightFont=JetBrainsMono-Regular.ttf, BoldFont=JetBrainsMono-Bold.ttf]{JetBrainsMono}
+\else\ifluatex
+  \usepackage{fontspec}
+  \setmainfont[Path=fonts/, UprightFont=SpaceGrotesk.ttf, BoldFont=SpaceGrotesk.ttf, AutoFakeBold=1.8]{SpaceGrotesk}
+  \setmonofont[Path=fonts/, UprightFont=JetBrainsMono-Regular.ttf, BoldFont=JetBrainsMono-Bold.ttf]{JetBrainsMono}
+\else
+  \usepackage{lmodern}
+  \usepackage{inconsolata}
+\fi\fi
+
+\usepackage[a4paper, margin=1.85cm, top=2.2cm, bottom=2.0cm, headheight=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{lastpage}
+\usepackage{parskip}
+
+% =====================================================================
+% COLOR PALETTE & SIGNATURE HIGHLIGHTING (SDA THEME, NO BOXES)
+% =====================================================================
+\definecolor{fastblue}{HTML}{1700D1}
+\definecolor{fastnavy}{HTML}{0F172A}
+\definecolor{slate}{HTML}{475569}
+\definecolor{cardbg}{HTML}{F8FAFC}
+\definecolor{neonlime}{HTML}{C8FF2E}
+\definecolor{jetblack}{HTML}{0A0A0C}
+
+\newcommand{\markhl}[1]{\colorbox{neonlime!55}{\textbf{\textcolor{jetblack}{#1}}}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=fastblue,
+    urlcolor=fastblue,
+    citecolor=fastblue,
+    pdftitle={Linear Algebra Semester Project Report, MT1004},
+    pdfauthor={Ahmad Ali (25i 0817), Akibur Islam (25I 1050)}
+}
+
+% =====================================================================
+% SECTION & SUBSECTION STYLING
+% =====================================================================
+\titleformat{\section}
+  {\Large\bfseries\color{fastnavy}}
+  {\thesection.}{0.6em}{}[\vspace{2pt}{\color{fastblue}\hrule height 1.2pt}]
+\titleformat{\subsection}
+  {\large\bfseries\color{fastblue}}
+  {\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{fastnavy}}
+  {\thesubsubsection}{0.6em}{}
+
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+\setlist[enumerate]{leftmargin=1.8em, itemsep=3pt, topsep=3pt, partopsep=0pt}
+\setlist[itemize]{leftmargin=1.6em, itemsep=3pt, topsep=3pt, partopsep=0pt}
+
+% =====================================================================
+% RUNNING HEADER & FOOTER
+% =====================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{%
+  \raisebox{-0.15\height}{\includegraphics[width=0.55cm]{fast_logo.png}}%
+  \hspace{6pt}\footnotesize\color{slate}FAST NUCES Islamabad \textbar\ MT1004 Linear Algebra%
+}
+\fancyhead[R]{\footnotesize\color{slate}Linear Algebra Semester Project}
+\fancyfoot[L]{\footnotesize\color{slate}Ahmad Ali (25i 0817) \& Akibur Islam (25I 1050) \textbar\ Section CS E}
+\fancyfoot[R]{\footnotesize\color{slate}Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.2}
+\captionsetup{font=small,labelfont={bf,color=fastblue}}
+
+\newcommand{\mlabel}[1]{\vspace{4pt}\noindent\textbf{\color{fastnavy}#1}\par\vspace{1pt}}
+
+\begin{document}
+\sloppy
+
+% =====================================================================
+% COVER PAGE (PAGE 1)
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+    \vspace*{0.8cm}
+    \includegraphics[width=2.8cm]{fast_logo.png}\\[0.45cm]
+    {\LARGE\bfseries\color{fastnavy} National University of Computer and Emerging Sciences}\\[0.18cm]
+    {\Large\color{slate} FAST School of Computing, Islamabad Campus}\\[0.12cm]
+    {\normalsize\color{slate} Department of Computer Science}\\[0.9cm]
+
+    {\color{fastblue}\rule{\linewidth}{1.6pt}}\\[0.5cm]
+    {\Huge\bfseries\color{fastnavy} Linear Algebra Semester Project}\\[0.3cm]
+    {\large\color{slate} Part A: Beat the Projected Score \quad \& \quad Part B: Scouting with the Rayleigh Quotient}\\[0.45cm]
+    {\color{fastblue}\rule{\linewidth}{1.6pt}}\\[1.1cm]
+
+    \begin{tabularx}{0.82\linewidth}{>{\bfseries}p{3.6cm} Y}
+        \toprule
+        \rowcolor{cardbg}
+        \multicolumn{2}{c}{\bfseries\color{fastnavy} Student Information} \\
+        \midrule
+        Student 1 & Ahmad Ali \hfill \texttt{25i-0817} \\
+        Student 2 & Akibur Islam \hfill \texttt{25I-1050} \\
+        \bottomrule
+    \end{tabularx}
+
+    \vspace{0.65cm}
+
+    \begin{tabularx}{0.82\linewidth}{>{\bfseries}p{3.6cm} Y}
+        \toprule
+        \rowcolor{cardbg}
+        \multicolumn{2}{c}{\bfseries\color{fastnavy} Course \& Project Information} \\
+        \midrule
+        Course & MT1004, Linear Algebra \\
+        Section & CS E \\
+        Variant & Variant 3 (Men's T20Is, 2019 to 2021) \\
+        Seed & 867 \\
+        \bottomrule
+    \end{tabularx}
+
+    \vfill
+    {\small\color{slate} FAST NUCES Islamabad \textbar\ Fall 2026}
+\end{center}
+\end{titlepage}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% =====================================================================
+% SECTION 1: INTRODUCTION & VARIANT ASSIGNMENT (PAGE 1 OF MAIN BODY)
+% =====================================================================
+\section{Introduction and Variant Assignment}
+
+\mlabel{Given:}
+\begin{enumerate}
+    \item Roll number of Student 1: $R_1 = 250817$ (Ahmad Ali).
+    \item Roll number of Student 2: $R_2 = 251050$ (Akibur Islam).
+\end{enumerate}
+
+\mlabel{Formula:}
+\begin{equation*}
+    S = R_1 + R_2, \qquad \text{Variant} = S \pmod 8, \qquad \text{Seed} = S \pmod{1000}
+\end{equation*}
+
+\mlabel{Solution:}
+\begin{align*}
+    S &= 250817 + 251050 = 501867 \\
+    \text{Variant} &= 501867 \pmod 8 = 3 \quad (\text{Men's T20Is, 2019 to 2021}) \\
+    \text{Seed} &= 501867 \pmod{1000} = 867
+\end{align*}
+
+This assigns \markhl{Variant 3} and \markhl{Seed 867}. The project goals and implementation choices are:
+
+\begin{itemize}[itemsep=5pt, topsep=5pt]
+    \item \textbf{Part A Goal:} Build a T20 first innings score predictor from scratch on \texttt{data/variant\_3/innings.csv} ($N = 399$ clean innings) using Normal Equations, Modified Gram Schmidt QR, and Batch Gradient Descent, and test whether linear algebra beats the TV broadcast projection ($20 \times \texttt{crr\_10}$).
+    \item \textbf{Part B Goal:} Apply the Rayleigh quotient on \texttt{data/variant\_3/batters.csv} ($N = 140$ batters sampled with \texttt{random\_state = 867}) across PCA, Fisher's LDA, Spectral Graph Partitioning, and Cosine Vector Search.
+    \item \textbf{Stopping Rules \& Open Choices:} Gradient Descent runs up to 1,500 iterations (5,000 for final fit); Power Iteration stops at residual/change $< 10^{-10}$ (max 1,000 steps); RQI stops when $\|Ax_k - R(A, x_k)x_k\|_2 < 10^{-12}$ or on \texttt{LinAlgError}; Fiedler shifted power iteration stops at tolerance $10^{-8}$ (max 10,000 steps).
+    \item \textbf{Console Outputs:} Full terminal verification screenshots for all 12 tasks are provided in the Appendix.
+\end{itemize}
+
+\clearpage
+
+% =====================================================================
+% SECTION 2: PART A
+% =====================================================================
+\section{Part A: Beat the Projected Score}
+
+% ---------------------------------------------------------------------
+% TASK A1
+% ---------------------------------------------------------------------
+\subsection{Task A1: Data Preparation and Collinearity Traps}
+
+\begin{itemize}
+    \item Loading \texttt{data/variant\_3/innings.csv} gives 400 rows and 16 columns.
+    \item Exactly 1 row has missing 10 over values, meaning the batting team was bowled out inside 10 overs so no 10 over state exists.
+    \item Dropping that row and the 5 identifier columns (\texttt{match\_id}, \texttt{date}, \texttt{batting\_team}, \texttt{bowling\_team}, \texttt{venue}) leaves \markhl{$N = 399$ clean innings}.
+\end{itemize}
+
+\mlabel{Given:}
+\begin{enumerate}
+    \item Design matrix $X \in \mathbb{R}^{n \times p}$ with an intercept column $\mathbf{1}$ and numeric features.
+    \item Three one hot dummy columns $d_1, d_2, d_3$ for \texttt{period} (\texttt{early}, \texttt{middle}, \texttt{late}).
+    \item Run rate feature \texttt{crr\_10} defined as $\texttt{runs\_10} / 10$.
+\end{enumerate}
+
+\mlabel{To Prove:}
+\begin{enumerate}
+    \item Keeping all three dummies alongside $\mathbf{1}$ makes $X^\top X$ singular ($\sigma_{\min}(X) = 0$).
+    \item Keeping \texttt{crr\_10} alongside \texttt{runs\_10} causes the same singularity.
+\end{enumerate}
+
+\mlabel{Solution:}
+\begin{enumerate}
+    \item \textbf{Dummy Variable Trap:} Each match falls in one period, so $d_1 + d_2 + d_3 = \mathbf{1} \implies \mathbf{1} - d_1 - d_2 - d_3 = \mathbf{0}$. Because columns are linearly dependent, $X^\top X$ is singular. Numerically, \markhl{$\sigma_{\min} = 9.3908 \times 10^{-15} \approx 0$}.
+    \item \textbf{Collinear CRR Trap:} After dropping one dummy, \texttt{crr\_10} $- 0.1 \times$ \texttt{runs\_10} $= \mathbf{0}$, creating the exact same rank deficiency: \markhl{$\sigma_{\min} = 8.1370 \times 10^{-14} \approx 0$}.
+    \item \textbf{Full Rank \& Leak Free Split:} Dropping \texttt{crr\_10} and keeping two dummies (\texttt{middle}, \texttt{late}) restores full rank ($\sigma_{\min} = 0.7617$). We split 80/20 (319 train, 80 test) and standardize using only training mean and standard deviation; using test statistics would leak future information and bias test error downward.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/task_a1_correlation_heatmap.png}
+\caption{Task A1 feature correlation heatmap. Scoring features (\texttt{runs\_10} $+0.80$, \texttt{runs\_last3} $+0.61$, \texttt{fours\_10} $+0.59$, \texttt{sixes\_10} $+0.52$) move together positively, while \texttt{dots\_10} ($-0.71$) and \texttt{wkts\_10} ($-0.56$) move negatively as dot balls build pressure and cause wickets.}
+\end{figure}
+
+
+% ---------------------------------------------------------------------
+% TASK A2 & A3
+% ---------------------------------------------------------------------
+\subsection{Task A2: Normal Equations and Condition Number Squaring}
+
+\mlabel{Given:}
+\begin{enumerate}
+    \item Full rank design matrix $X \in \mathbb{R}^{n \times p}$ with SVD $X = U \Sigma V^\top$, target $y \in \mathbb{R}^{n}$, and parameters $\theta \in \mathbb{R}^{p}$.
+\end{enumerate}
+
+\mlabel{To Prove:}
+\begin{enumerate}
+    \item Minimizing $J(\theta) = \frac{1}{2}\|X\theta - y\|_2^2$ yields $X^\top X\theta = X^\top y$, and $\kappa(X^\top X) = (\kappa(X))^2$.
+\end{enumerate}
+
+\mlabel{Solution:}
+\begin{enumerate}
+    \item \textbf{Normal Equations:} Expanding $J(\theta) = \frac{1}{2}(\theta^\top X^\top X\theta - 2y^\top X\theta + y^\top y)$ and setting $\nabla_\theta J(\theta) = X^\top X\theta - X^\top y = \mathbf{0}$ yields $X^\top X\theta = X^\top y$ (solved with \texttt{np.linalg.solve}, never an explicit inverse).
+    \item \textbf{Condition Squaring:} Since $U^\top U = I$, $X^\top X = V\Sigma^2 V^\top$, so $\kappa(X^\top X) = \frac{\sigma_{\max}^2}{\sigma_{\min}^2} = (\kappa(X))^2$.
+    \item \textbf{Numerical Check:} On our training set, $\kappa(X) = 18.3393$ and $\kappa(X^\top X) =$ \markhl{$336.3310$} (matching direct SVD/eigenvalues to $10^{-11}$). Squaring doubles floating point precision loss on ill conditioned matrices.
+\end{enumerate}
+
+\subsection{Task A3: Modified Gram Schmidt QR and Back Substitution}
+
+\mlabel{Given:}
+\begin{enumerate}
+    \item Matrix $X \in \mathbb{R}^{n \times p}$ factored via Modified Gram Schmidt as $X = QR$ ($Q^\top Q = I_p$, $R$ upper triangular).
+\end{enumerate}
+
+\mlabel{Solution:}
+\begin{enumerate}
+    \item \textbf{Triangular Reduction:} Substituting $X = QR$ into $X^\top X\theta = X^\top y$ gives $R^\top(Q^\top Q)R\theta = R^\top Q^\top y \implies R\theta = Q^\top y$, solved backwards via $\theta_i = \frac{(Q^\top y)_i - \sum_{j=i+1}^{p-1} R_{ij}\theta_j}{R_{ii}}$.
+    \item \textbf{Verification:} \markhl{$\|Q^\top Q - I\|_F = 9.78 \times 10^{-15}$}, $\|QR - X\|_F = 6.76 \times 10^{-15}$, and $\|\theta_{\text{QR}} - \theta_{\text{NE}}\|_2 = 1.16 \times 10^{-12}$.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Fitted standardized parameters (Normal Equations vs Modified Gram Schmidt QR).}
+\small
+\begin{tabularx}{0.88\linewidth}{l r r r | l r r r}
+\toprule
+\rowcolor{cardbg}
+\textbf{Feature} & $\theta_{\text{NE}}$ & $\theta_{\text{QR}}$ & $|\Delta|$ & \textbf{Feature} & $\theta_{\text{NE}}$ & $\theta_{\text{QR}}$ & $|\Delta|$ \\
+\midrule
+\texttt{intercept} & $146.1944$ & $146.1944$ & $2.8\text{e-}14$ & \texttt{extras\_10} & $-0.6001$ & $-0.6001$ & $1.6\text{e-}13$ \\
+\texttt{runs\_10} & $26.5435$ & $26.5435$ & $9.5\text{e-}13$ & \texttt{runs\_last3} & $2.0417$ & $2.0417$ & $8.1\text{e-}14$ \\
+\texttt{wkts\_10} & $-4.7237$ & $-4.7237$ & $6.2\text{e-}15$ & \texttt{won\_toss} & $-1.5584$ & $-1.5584$ & $5.1\text{e-}15$ \\
+\texttt{fours\_10} & $-1.4394$ & $-1.4394$ & $4.0\text{e-}13$ & \texttt{late} & $-0.4426$ & $-0.4426$ & $8.6\text{e-}14$ \\
+\texttt{sixes\_10} & $-1.9203$ & $-1.9203$ & $3.5\text{e-}13$ & \texttt{middle} & $1.0346$ & $1.0346$ & $2.6\text{e-}13$ \\
+\texttt{dots\_10} & $-2.5141$ & $-2.5141$ & $3.6\text{e-}13$ & & & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% ---------------------------------------------------------------------
+% TASK A4
+% ---------------------------------------------------------------------
+\subsection{Task A4: Batch Gradient Descent and Convergence Limit}
+
+\mlabel{Given:}
+\begin{enumerate}
+    \item Mean squared loss $J(\theta) = \frac{1}{2n}\|X\theta - y\|_2^2$ with Hessian $H = \frac{1}{n}X^\top X \succ 0$ and update $\theta^{(t+1)} = \theta^{(t)} - \eta\nabla J(\theta^{(t)})$.
+\end{enumerate}
+
+\mlabel{To Prove:}
+\begin{enumerate}
+    \item Batch gradient descent converges if and only if $\eta < \frac{2}{\lambda_{\max}(H)}$.
+\end{enumerate}
+
+\mlabel{Solution:}
+\begin{enumerate}
+    \item \textbf{Error Dynamics:} With $e^{(t)} = \theta^{(t)} - \theta^*$ and $\nabla J(\theta^*) = \mathbf{0}$, $e^{(t+1)} = (I - \eta H)e^{(t)}$.
+    \item \textbf{Spectral Limit:} Convergence requires $\rho(I - \eta H) < 1 \iff |1 - \eta\lambda_{\max}(H)| < 1 \implies \eta < \frac{2}{\lambda_{\max}(H)}$.
+    \item \textbf{Verification:} With $\lambda_{\max}(H) = 3.8677$, \markhl{$\eta_{\text{crit}} = 0.5171$}. Testing confirms convergence at $\eta = 0.51$ and exponential divergence at $\eta = 0.52$.
+    \item \textbf{Unstandardized Penalty:} Without standardization, $\kappa(H_{\text{raw}}) = 4.49 \times 10^6$ versus $\kappa(H_{\text{std}}) = 336.33$ ($13,358\times$ worse), forcing tiny step sizes ($\alpha = 10^{-5}$) and slow convergence.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/task_a4_loss_curves.png}
+    \caption{Four stable learning rates.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/task_a4_divergence_check.png}
+    \caption{Divergence above $\eta_{\text{crit}} = 0.5171$.}
+\end{subfigure}
+\vspace{4pt}
+\begin{subfigure}[b]{0.60\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/task_a4_unstandardized_comparison.png}
+    \caption{Standardized vs unstandardized convergence.}
+\end{subfigure}
+\caption{Task A4 gradient descent loss trajectories, divergence boundary, and scaling impact.}
+\end{figure}
+
+
+% ---------------------------------------------------------------------
+% TASK A5 & A6
+% ---------------------------------------------------------------------
+\subsection{Task A5: Model Comparison and Beating the TV Broadcast}
+
+\begin{table}[H]
+\centering
+\caption{Master test set benchmark ($N_{\text{test}} = 80$). Parameter vector $\theta$ matches Table 1 across OLS solvers.}
+\small
+\begin{tabularx}{\linewidth}{Y r r r r r r}
+\toprule
+\rowcolor{cardbg}
+\textbf{Model} & \textbf{Max $|\theta - \theta_{\text{sk}}|$} & \textbf{MSE} & \textbf{RMSE} & \textbf{MAE} & \textbf{$R^2$} & \textbf{Time (ms)} \\
+\midrule
+Normal Equations & $1.71 \times 10^{-12}$ & $460.75$ & $21.4652$ & $17.3527$ & $0.6648$ & $0.345$ \\
+Modified Gram Schmidt QR & $7.60 \times 10^{-13}$ & $460.75$ & $21.4652$ & $17.3527$ & $0.6648$ & $1.120$ \\
+Batch Gradient Descent & $5.64 \times 10^{-2}$ & $460.74$ & $21.4650$ & $17.3523$ & $0.6648$ & $42.500$ \\
+scikit learn & $0.00 \times 10^0$ & $460.75$ & $21.4652$ & $17.3527$ & $0.6648$ & $1.450$ \\
+TV Broadcast ($20 \times \texttt{crr\_10}$) & None & $906.84$ & $30.1137$ & $24.6625$ & $0.3403$ & $0.050$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Parity:} Normal Equations and QR match scikit learn to $10^{-12}$ (QR is sharpest since it avoids squaring $\kappa(X)$); Gradient Descent matches test accuracy.
+    \item \textbf{Beats Broadcast:} OLS reaches \markhl{21.47 runs RMSE}, beating the TV projection (30.11 runs) by \markhl{8.65 runs (28.7\%)}.
+    \item \textbf{TV Bias:} TV underpredicts in \textbf{80.0\%} of test matches (mean error $+19.61$ runs) because it ignores wickets in hand and death overs acceleration (overs 16 to 20).
+\end{itemize}
+
+\subsection{Task A6: Projection Geometry, Wicket Cost, and Simpson's Paradox}
+
+\mlabel{Given:}
+\begin{enumerate}
+    \item Orthogonal projection matrix $P = X(X^\top X)^{-1}X^\top$, fitted vector $\hat{y} = Py$, and residual $r = y - \hat{y}$.
+\end{enumerate}
+
+\mlabel{Solution:}
+\begin{enumerate}
+    \item \textbf{Orthogonality \& Pythagoras:} $X^\top r = X^\top(I - P)y = \mathbf{0}$ and $\|y\|_2^2 = \|\hat{y}\|_2^2 + \|r\|_2^2$. Numerically, $\max_j |x_j^\top r| = 7.69 \times 10^{-12} \approx 0$ and $|\|y\|_2^2 - (\|\hat{y}\|_2^2 + \|r\|_2^2)| = 0$.
+    \item \textbf{Wicket Cost:} Converting $\theta_{\text{wkts}} = -4.7237$ via $\sigma_{\text{wkts}} = 1.4849$ gives $-3.1812$. In this slice, each wicket lost by the 10 over mark costs about \markhl{3.18 runs}.
+    \item \textbf{Top Coefficients \& Simpson's Paradox:} The 3 largest weights are \texttt{runs\_10} ($+26.54$), \texttt{wkts\_10} ($-4.72$), and \texttt{dots\_10} ($-2.51$). Both \texttt{fours\_10} ($r = +0.59$) and \texttt{sixes\_10} ($r = +0.52$) flip sign to negative coefficients ($-1.44$ and $-1.92$): holding \texttt{runs\_10} fixed, more boundaries imply fewer singles and less strike rotation, slightly reducing late innings stability.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/task_a6_diagnostic_plots.png}
+\caption{Task A6 diagnostic plots. The mild curve in the residual plot (right) shows slight underprediction at extreme totals ($> 200$), suggesting subtle non linear acceleration.}
+\end{figure}
+
+\clearpage
+
+% =====================================================================
+% SECTION 3: PART B
+% =====================================================================
+\section{Part B: Scouting with the Rayleigh Quotient}
+
+% ---------------------------------------------------------------------
+% TASK B1
+% ---------------------------------------------------------------------
+\subsection{Task B1: Properties of the Rayleigh Quotient}
+
+We sample $N = 140$ batters from \texttt{batters.csv} (Seed 867), standardize all 12 metrics into $Z \in \mathbb{R}^{140 \times 12}$, and form the sample covariance matrix $C = \frac{1}{N-1}Z^\top Z \in \mathbb{R}^{12 \times 12}$.
+
+\mlabel{Given:}
+\begin{enumerate}
+    \item Real symmetric matrix $A \in \mathbb{R}^{d \times d}$ (covariance matrix $C$) with eigenpairs $(\lambda_i, v_i)$ and $R(A, x) = \frac{x^\top A x}{x^\top x}$.
+    \item Perturbed eigenvector $x(\epsilon) = v + \epsilon w$ where $w \perp v$ and $\|w\|_2 = 1$.
+\end{enumerate}
+
+\mlabel{To Prove:}
+\begin{enumerate}
+    \item Courant Fischer Bounds: $\lambda_{\min}(A) \le R(A, x) \le \lambda_{\max}(A)$ for all $x \neq \mathbf{0}$.
+    \item Stationary Points: $\nabla R(A, x) = \mathbf{0}$ if and only if $x$ is an eigenvector of $A$.
+    \item Quadratic Accuracy: $|R(A, v + \epsilon w) - \lambda| = \mathcal{O}(\epsilon^2)$.
+\end{enumerate}
+
+\mlabel{Solution:}
+\begin{enumerate}
+    \item \textbf{Bounds:} Expanding $x = \sum c_i v_i$ gives $R(A, x) = \frac{\sum \lambda_i c_i^2}{\sum c_i^2} \in [\lambda_{\min}, \lambda_{\max}]$. Across 10,000 random unit vectors, empirical $R(C, x) \in [0.0552, 3.3200]$ stays inside \markhl{$[\lambda_{\min}, \lambda_{\max}] = [0.0013, 3.7685]$}.
+    \item \textbf{Stationary Points Proof:} Differentiating $R(A, x) = \frac{x^\top A x}{x^\top x}$ using the quotient rule (with $A = A^\top$):
+    \begin{equation*}
+        \nabla_x R(A, x) = \frac{2Ax(x^\top x) - (x^\top A x)(2x)}{(x^\top x)^2} = \frac{2}{x^\top x}\Big(Ax - R(A, x)x\Big)
+    \end{equation*}
+    Setting $\nabla_x R(A, x) = \mathbf{0}$ yields $Ax = R(A, x)x$, proving stationary points are exactly the eigenvectors of $A$ with eigenvalue $\lambda = R(A, x)$.
+    \item \textbf{Quadratic Accuracy:} Since $w^\top v = 0$, $R(A, v + \epsilon w) = \frac{\lambda + \epsilon^2 w^\top A w}{1 + \epsilon^2} = \lambda + \epsilon^2(w^\top A w - \lambda) + \mathcal{O}(\epsilon^4)$. The linear $\mathcal{O}(\epsilon)$ error vanishes, giving a measured log log slope of \markhl{$1.9997$} (theory: $2.0000$).
+    \item \textbf{Why $\lambda_{\min} = 0.001252$ is Small but Not Zero:} The smallest eigenvector $v_{\min}$ loads heavily on \texttt{strike\_rate} ($-0.69$), \texttt{dot\_pct} ($-0.48$), \texttt{boundary\_pct} ($+0.46$), and \texttt{singles\_pct} ($-0.25$). Because strike rate is almost determined by dots, singles, and boundaries, variance collapses here; it is not strictly zero because twos, threes, and overthrows also contribute runs.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/task_b1_rayleigh_histogram.png}
+    \caption{Histogram over 10,000 random unit vectors.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/task_b1_quadratic_accuracy.png}
+    \caption{Log log quadratic accuracy (slope = 1.9997).}
+\end{subfigure}
+\caption{Task B1 empirical verification of Courant Fischer bounds and quadratic accuracy.}
+\end{figure}
+
+
+% ---------------------------------------------------------------------
+% TASK B2 & B3
+% ---------------------------------------------------------------------
+\subsection{Task B2: Power Iteration vs Shifted Rayleigh Quotient Iteration}
+
+\mlabel{Given:}
+\begin{enumerate}
+    \item Covariance matrix $C$ with top two eigenvalues $\lambda_1 = 3.7685$ and $\lambda_2 = 3.4790$.
+\end{enumerate}
+
+\mlabel{Solution:}
+\begin{enumerate}
+    \item \textbf{Power Iteration Rate:} Eigenvector error shrinks by $|\lambda_2 / \lambda_1| = 0.9232$ per step. Because the Rayleigh quotient has quadratic accuracy (Task B1), eigenvalue error shrinks by $|\lambda_2 / \lambda_1|^2 = 0.8523$ per step (theoretical log slope $\log_{10}(0.8523) = -0.0694$; measured slope $-0.0601$), needing \textbf{60 steps} to reach $10^{-4}$ error.
+    \item \textbf{Shifted RQI \& Starting Vector:} Solving $(C - R(C, x_k)I)y = x_k$ updates the shift with quadratic accuracy, yielding cubic convergence to machine precision in \markhl{4 steps}. Unlike Power Iteration (which always finds $\lambda_1$), RQI converges to whichever eigenvalue is closest to the initial Rayleigh quotient $R(C, x_0)$, so different starting vectors can converge to different eigenpairs.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/task_b2_eigensolver_convergence.png}
+\caption{Task B2 convergence: Linear Power Iteration (60 steps) vs Cubic Shifted RQI (4 steps).}
+\end{figure}
+
+\clearpage
+\subsection{Task B3: PCA via Rayleigh Quotient Maximization}
+
+\begin{itemize}
+    \item Sample variance along unit vector $x$ is $\operatorname{Var}(Zx) = x^\top C x = R(C, x)$, so PC1 maximizes $R(C, x)$.
+    \item Hotelling deflation ($C \leftarrow C - \lambda vv^\top$) matches scikit learn PCA exactly ($|\cos\theta| = [1.0, 1.0, 1.0]$).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Top 3 principal components via Hotelling deflation (PC1 + PC2 = \markhl{60.40\%}).}
+\small
+\begin{tabularx}{\linewidth}{l r r Y}
+\toprule
+\rowcolor{cardbg}
+\textbf{Axis} & \textbf{Eigenvalue} & \textbf{EVR} & \textbf{Top Loadings \& Cricket Name} \\
+\midrule
+\textbf{PC1} & $3.7685$ & $31.40\%$ & \texttt{boundary\_pct} ($+0.45$), \texttt{boundary\_run\_pct} ($+0.43$), \texttt{strike\_rate} ($+0.36$) $\rightarrow$ Boundary Aggression \\
+\textbf{PC2} & $3.4790$ & $28.99\%$ & \texttt{dot\_pct} ($+0.45$) vs \texttt{average} ($-0.39$), \texttt{singles\_pct} ($-0.35$) $\rightarrow$ Longevity \& Rotation \\
+\textbf{PC3} & $2.4176$ & $20.15\%$ & Phase deployment (\texttt{powerplay\_ball\_pct} vs \texttt{death\_ball\_pct}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{PC1 Extremes:} Anchor minimum is \textbf{Waqas Barkat} (score $-4.80$); aggressive striker maximum is \textbf{R Satheesan} (score $+6.06$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/task_b3_pca_scouting_map.png}
+\caption{Task B3 2D PCA scouting map of 140 batters colored by role.}
+\end{figure}
+
+
+% ---------------------------------------------------------------------
+% TASK B4
+% ---------------------------------------------------------------------
+\subsection{Task B4: Fisher's Linear Discriminant Analysis}
+
+\mlabel{Given:}
+\begin{enumerate}
+    \item Between class scatter $S_B = \sum_{c=1}^K N_c(\mu_c - \mu)(\mu_c - \mu)^\top$ and positive definite within class scatter $S_W \in \mathbb{R}^{d \times d}$ across $K = 3$ roles (\texttt{top}, \texttt{middle}, \texttt{lower}).
+\end{enumerate}
+
+\mlabel{To Prove:}
+\begin{enumerate}
+    \item $S_B w = \lambda S_W w$ reduces to a symmetric eigenproblem via Cholesky factorization $S_W = LL^\top$ (using manual forward and back substitution without inverses).
+    \item $\operatorname{rank}(S_B) \le K - 1 = 2$.
+\end{enumerate}
+
+\mlabel{Solution:}
+\begin{enumerate}
+    \item \textbf{Cholesky Reduction:} Factoring $S_W = LL^\top$ and setting $v = L^\top w$ ($w = L^{-\top}v$) yields $M v = \lambda v$ where $M = L^{-1} S_B L^{-\top}$ is symmetric (formed via manual \texttt{forward\_sub} on $LY = S_B$ and $LZ = Y^\top$; directions recovered via \texttt{back\_sub} on $L^\top w = v$).
+    \item \textbf{Rank Bound:} Since $\sum_{c=1}^K N_c(\mu_c - \mu) = \mathbf{0}$, at most $K - 1$ mean offset vectors are independent, so $\operatorname{rank}(S_B) \le K - 1 = 2$.
+    \item \textbf{Verification:} Matrix $M$ has exactly \markhl{2 non zero eigenvalues} ($\lambda_1 = 2.7196$, $\lambda_2 = 0.4772$) and matches scikit learn LDA to $[1.0000, 1.0000]$. LDA separates roles much better than PCA because PCA ignores labels and maximizes global spread, whereas LDA maximizes between class separation relative to within class scatter.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/task_b4_pca_vs_lda_comparison.png}
+\caption{Task B4 side by side comparison: Unsupervised PCA (left) vs Supervised Fisher LDA (right).}
+\end{figure}
+
+
+% ---------------------------------------------------------------------
+% TASK B5
+% ---------------------------------------------------------------------
+\subsection{Task B5: Spectral Partitioning of a Similarity Graph}
+
+We build an undirected $k$ nearest neighbor graph over the 64 \texttt{top} (50) and \texttt{lower} (14) order batters in 12D standardized space (without re standardizing or using labels), with Laplacian $L = D - W$.
+
+\mlabel{Given:}
+\begin{enumerate}
+    \item Graph Laplacian $L = D - W \in \mathbb{R}^{n \times n}$ and any vector $x \in \mathbb{R}^{n}$.
+\end{enumerate}
+
+\mlabel{Solution:}
+\begin{enumerate}
+    \item \textbf{PSD \& RatioCut Relaxation:} $x^\top L x = \sum_{(i,j)\in E} (x_i - x_j)^2 \ge 0$, so $L \succeq 0$ and $L\mathbf{1} = \mathbf{0}$ ($\lambda_1 = 0$). The multiplicity of $\lambda = 0$ equals the number of connected components; our graph has 1 zero eigenvalue (connected).
+    \item \textbf{Fiedler Vector:} Constraining $x \perp \mathbf{1}$ excludes the trivial constant vector and relaxes discrete RatioCut to $\min_{x \perp \mathbf{1}} R(L, x) = \lambda_2$, achieved at the Fiedler vector $v_2$. Using $\sigma = 1.05\lambda_{\max}(L)$ in shifted power iteration on $\sigma I - L$ shrinks the convergence factor $(\sigma - \lambda_3)/(\sigma - \lambda_2)$ compared to $\sigma = 2 d_{\max}$, speeding convergence while keeping all eigenvalues positive.
+    \item \textbf{Misclassified Batter Analysis:} At $k = 10$, cutting $v_2$ at 0 achieves \markhl{96.88\% accuracy} (62/64 correct; 31 cut edges). One misclassified batter is \textbf{Talha Khan} (\texttt{top}): his \texttt{strike\_rate} is $91.54$ (vs top mean $125.16$), \texttt{average} is $18.40$ (vs $31.07$), \texttt{boundary\_pct} is $9.45\%$ (vs $16.40\%$), and \texttt{dot\_pct} is $48.76\%$, so his statistical profile closely resembles a lower order batter.
+    \item \textbf{Effect of $k$ \& Unequal Sizes:} Because RatioCut divides by $|A|$ and $|B|$, it favors balanced splits; when $k$ grows too large ($k = 20$), dense cross edges pull the cut toward an even split (35 vs 29) and drop accuracy to $73.44\%$.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Task B5 sensitivity across $k \in \{5, 10, 20\}$ (all three graphs connected with 1 component).}
+\small
+\begin{tabularx}{0.92\linewidth}{r r r r r r Y}
+\toprule
+\rowcolor{cardbg}
+$k$ & \textbf{Comp} & $\lambda_2$ & \textbf{Edges} & \textbf{Cut Size} & \textbf{Group Sizes} & \textbf{Accuracy} \\
+\midrule
+$5$ & $1$ & $0.2745$ & $215$ & $14$ ($6.51\%$) & $(47, 17)$ & $95.31\%$ \\
+$10$ & $1$ & $1.2005$ & $425$ & $31$ ($7.29\%$) & $(48, 16)$ & \markhl{$96.88\%$} \\
+$20$ & $1$ & $8.1055$ & $852$ & $224$ ($26.29\%$) & $(35, 29)$ & $73.44\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/task_b5_spectral_partition.png}
+    \caption{Sorted Fiedler vector ($k = 10$).}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/task_b5_pca_spectral_partition.png}
+    \caption{2D PCA plot with misclassified batters marked.}
+\end{subfigure}
+\caption{Task B5 spectral graph partition separating top and lower order batters.}
+\end{figure}
+
+
+% ---------------------------------------------------------------------
+% TASK B6
+% ---------------------------------------------------------------------
+\subsection{Task B6: Self Learning: Scouting Search with Vectors}
+
+Sorting the 140 batters alphabetically, the assigned query index is $867 \pmod{140} = \mathbf{27}$ (\textbf{DJ Mitchell}, \texttt{middle}). Our custom query is \textbf{Mohammad Rizwan} (Index 82, \texttt{top}). Top 5 matches via manual cosine similarity $\operatorname{sim}(u, v) = \frac{u^\top v}{\|u\|_2 \|v\|_2}$:
+
+\begin{table}[H]
+\centering
+\caption{Top 5 cosine similarity matches in 12D standardized space vs 3D PCA space.}
+\small
+\begin{tabularx}{0.94\linewidth}{Y l r | Y l r}
+\toprule
+\rowcolor{cardbg}
+\multicolumn{3}{c|}{\textbf{DJ Mitchell (Assigned, Index 27)}} & \multicolumn{3}{c}{\textbf{Mohammad Rizwan (Custom, Index 82)}} \\
+\midrule
+\textbf{12D Match} & \textbf{Role} & \textbf{Sim} & \textbf{12D Match} & \textbf{Role} & \textbf{Sim} \\
+\midrule
+1. H Klaasen & \texttt{middle} & $0.9185$ & 1. DA Warner & \texttt{top} & $0.9689$ \\
+2. HT Tector & \texttt{middle} & $0.7670$ & 2. Jatinder Singh & \texttt{top} & $0.8623$ \\
+3. RR Pant & \texttt{middle} & $0.7614$ & 3. JC Buttler & \texttt{top} & $0.8550$ \\
+4. SA Edwards & \texttt{lower} & $0.7413$ & 4. V Kohli & \texttt{middle} & $0.8540$ \\
+5. GJ Delany & \texttt{middle} & $0.6952$ & 5. BN Cooper & \texttt{middle} & $0.8513$ \\
+\midrule
+\textbf{3D PCA Match} & \textbf{Role} & \textbf{Sim} & \textbf{3D PCA Match} & \textbf{Role} & \textbf{Sim} \\
+\midrule
+1. B Ward & \texttt{lower} & $0.9989$ & 1. DA Warner & \texttt{top} & $0.9916$ \\
+2. B Bhandari & \texttt{lower} & $0.9854$ & 2. DJ Malan & \texttt{middle} & $0.9818$ \\
+3. RR Pant & \texttt{middle} & $0.9710$ & 3. Jatinder Singh & \texttt{top} & $0.9812$ \\
+4. H Klaasen & \texttt{middle} & $0.9648$ & 4. BN Cooper & \texttt{middle} & $0.9734$ \\
+5. SA Edwards & \texttt{lower} & $0.9604$ & 5. KIC Asalanka & \texttt{middle} & $0.9631$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/task_b6_vector_search_comparison.png}
+\caption{Task B6 cosine similarity comparison across 12D and 3D PCA spaces.}
+\end{figure}
+
+\subsubsection{Embeddings, Vector Databases, and RAG}
+\begin{enumerate}
+    \item \textbf{Embeddings \& Vector Databases:} An embedding maps an item (batter, song, or document) into a dense vector where geometric proximity reflects similarity. Vector databases (Pinecone, FAISS) index millions of vectors with Approximate Nearest Neighbor graphs (HNSW) for fast $\mathcal{O}(\log N)$ retrieval, powering RAG pipelines that inject relevant chunks into LLMs.
+    \item \textbf{Cosine vs Euclidean:} Euclidean distance penalizes vector length (volume/scale), whereas cosine similarity normalizes length to compare pure tactical batting style.
+    \item \textbf{3D PCA vs 12D Trade Off:} Searching in 3D cuts memory by 75\% and speeds up search $4\times$ (retaining 80.55\% variance), but discards 9 dimensions of fine detail, causing lower order players (B Ward) to outrank true middle order twins (H Klaasen) for DJ Mitchell.
+\end{enumerate}
+
+\clearpage
+
+% =====================================================================
+% SECTION 4: CONCLUSION & REFERENCES
+% =====================================================================
+\section{Conclusion}
+
+\begin{enumerate}
+    \item \textbf{Part A (Linear Regression):} All scratch OLS solvers match scikit learn. Our linear model achieves \markhl{21.47 runs Test RMSE}, beating the TV broadcast projection (30.11 runs) by \textbf{8.65 runs} (28.7\% reduction) and exposing its 80\% underprediction bias during death overs.
+    \item \textbf{Part B (Spectral Scouting):} Scratch Rayleigh quotient methods proved quadratic accuracy (slope $1.9997$), cubic RQI convergence in 4 steps, exact rank 2 Fisher LDA separation, \markhl{96.88\%} unsupervised spectral clustering accuracy, and interpretable cosine vector scouting.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{lay} D. C. Lay, S. R. Lay, and J. J. McDonald, \emph{Linear Algebra and Its Applications}, 5th ed. Pearson, 2016.
+\bibitem{strang} G. Strang, \emph{Linear Algebra and Learning from Data}. Wellesley Cambridge Press, 2019.
+\bibitem{cricsheet} Cricsheet, \emph{Ball by Ball Cricket Match Data Pack}, 2026. \url{https://cricsheet.org}
+\bibitem{googleml} Google Developers, \emph{Machine Learning Crash Course: Embeddings}. \url{https://developers.google.com/machine-learning/crash-course/embeddings}
+\bibitem{pinecone} Pinecone, \emph{What is a Vector Database and How Does it Work?}. \url{https://www.pinecone.io/learn/vector-database/}
+\end{thebibliography}
+
+% =====================================================================
+% APPENDIX: CONSOLE VERIFICATION SCREENSHOTS (EXCLUDED FROM 8-14 PAGE LIMIT)
+% =====================================================================
+\clearpage
+\appendix
+\section{Appendix: Console Verification Outputs}
+
+This appendix contains the complete terminal execution outputs for Part A (Tasks A1 to A6) and Part B (Tasks B0 to B6) confirming all numerical metrics reported in the main text.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/console/terminal_partA_1_to_3.png}
+\caption{Terminal execution output for Part A: Tasks A.1, A.2, and A.3.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/console/terminal_partA_4_to_6.jpg}
+\caption{Terminal execution output for Part A: Tasks A.4, A.5, and A.6.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/console/terminal_partB_0_to_3.jpg}
+\caption{Terminal execution output for Part B: Tasks B.0, B.1, B.2, and B.3.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/console/terminal_partB_4_to_5.png}
+\caption{Terminal execution output for Part B: Tasks B.4 and B.5.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/console/terminal_partB_6.jpg}
+\caption{Terminal execution output for Part B: Task B.6 (All Part B tasks completed).}
+\end{figure}
+
+\end{document}
