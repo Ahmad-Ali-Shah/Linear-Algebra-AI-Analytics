@@ -1,49 +1,48 @@
-# Linear Algebra & AI Analytics — Least Squares, Rayleigh Quotient & Vector Search
+# Linear Algebra & AI Analytics
 
-**Author:** Ahmad Ali Shah (`25i-0817`) & Akibur Islam (`25i-1050`) · FAST-NUCES Islamabad (MT1004, Fall 2026)  
-**Dataset Slice:** Variant 3 — Men's T20Is (2019–2021) · Seed `867`  
-**Full Technical Report:** [`report.pdf`](./report.pdf)
+From-scratch **Machine Learning, Spectral Graph Partitioning, and AI Vector Search** in Python & NumPy on real T20I match data (`Variant 3`, Seed `867`).
 
----
-
-## What This Project Does
-
-Built core **machine learning, spectral analysis, and AI vector-retrieval algorithms from scratch in Python/NumPy** on real ball-by-ball cricket match data, benchmarked directly against `scikit-learn`.
-
-### Part A — Score Prediction via Least Squares (`part_A.ipynb`, `partA/`)
-- **Three From-Scratch Solvers:** Implemented Ordinary Least Squares via **Normal Equations**, **QR Decomposition with Back-Substitution**, and **Gradient Descent**, verifying numerical accuracy and stability against `scikit-learn`.
-- **Feature & Residual Geometry:** Analyzed feature correlation, orthogonality of residual vectors to the column space, and bias/variance tradeoffs compared against standard broadcast run-rate projections.
-
-### Part B — Eigenvectors, Rayleigh Quotient & AI Vector Search (`part_B.ipynb`, `partB/`)
-- **Principal Component Analysis (PCA):** Computed covariance eigendecomposition from scratch to compress multi-dimensional batter profiles while preserving maximum variance.
-- **Fisher's Linear Discriminant (LDA):** Solved the generalized Rayleigh quotient to find optimal class-separating projection axes for player archetypes.
-- **Spectral Graph Partitioning:** Constructed player similarity graphs and used the Fiedler vector (second-smallest Laplacian eigenvalue) to cluster player roles.
-- **Vector Similarity Search (AI Retrieval):** Implemented cosine/inner-product vector search over normalized player embeddings — the exact retrieval primitive behind modern recommendation systems and RAG pipelines.
+- **Authors:** Ahmad Ali Shah (`25i-0817`) & Akibur Islam (`25i-1050`) — FAST-NUCES Islamabad
+- **Full Technical Report:** [report.pdf](./report.pdf)
+- **Notebooks:** [part_A.ipynb](./part_A.ipynb) · [part_B.ipynb](./part_B.ipynb)
 
 ---
 
-## Repository Structure
+## Key Results (Points)
 
-| Path | Description |
-| :--- | :--- |
-| [`report.pdf`](./report.pdf) | Complete 13-page technical report + appendix with plots, derivations, and verification outputs |
-| [`part_A.ipynb`](./part_A.ipynb) | Executable notebook for Part A (Least Squares solvers & benchmark) |
-| [`part_B.ipynb`](./part_B.ipynb) | Executable notebook for Part B (PCA, Fisher LDA, Spectral Clustering, Vector Search) |
-| `partA/` & `partB/` | Modular Python implementation (`partAMain.py`, `partBMain.py`, and per-task modules) |
-| `figures/` | Generated plots, heatmaps, and console verification screenshots |
-| `requirements.txt` | Python dependencies (`numpy`, `pandas`, `scikit-learn`, `matplotlib`, `jupyter`) |
+### Part A — Score Prediction via Least Squares
+- Built **3 Ordinary Least Squares solvers from scratch**: Normal Equations, QR Decomposition + Back-Substitution, and Gradient Descent.
+- Verified numerical parity against `scikit-learn` and beat standard broadcast run-rate projections.
+- Analyzed feature correlations, residual orthogonality, and learning-rate convergence.
+
+### Part B — Eigenvectors, Rayleigh Quotient & AI Vector Search
+- **PCA (Unsupervised):** Covariance eigendecomposition from scratch to compress 12D batter profiles into 3D.
+- **Fisher's Linear Discriminant (Supervised):** Generalized Rayleigh quotient maximizing class separation across batting roles.
+- **Spectral Graph Partitioning:** Fiedler-vector cut on k-NN player similarity graphs achieving **96.9% partition accuracy** (`k=10`).
+- **AI Vector Search:** Cosine-similarity retrieval comparing **12D feature space vs 3D PCA embeddings** (core RAG / recommendation primitive).
 
 ---
 
-## Quick Run
+## Visual Outputs
+
+### 1. Unsupervised PCA vs. Supervised Fisher LDA
+![PCA vs Fisher LDA](figures/task_b4_pca_vs_lda_comparison.png)
+
+### 2. Spectral Graph Partitioning (`96.9%` Accuracy)
+![Spectral Graph Partitioning](figures/task_b5_spectral_partition.png)
+
+### 3. AI Vector Search — 12D Feature Space vs. 3D PCA Space
+![Vector Search Comparison](figures/task_b6_vector_search_comparison.png)
+
+### 4. Gradient Descent Convergence Across Learning Rates
+![Gradient Descent Convergence](figures/task_a4_loss_curves.png)
+
+---
+
+## Run Locally
 
 ```bash
 pip install -r requirements.txt
-
-# Run modular scripts
 python3 partA/partAMain.py
 python3 partB/partBMain.py
-
-# Or open notebooks
-jupyter notebook part_A.ipynb part_B.ipynb
 ```
