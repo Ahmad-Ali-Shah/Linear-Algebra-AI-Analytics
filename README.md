@@ -2,7 +2,6 @@
 
 From-scratch **Machine Learning, Spectral Graph Partitioning, and AI Vector Search** in Python & NumPy on real T20I match data (`Variant 3`, Seed `867`).
 
-- **Authors:** Ahmad Ali Shah (`25i-0817`) & Akibur Islam (`25i-1050`) — FAST-NUCES Islamabad
 - **Full Technical Report:** [report.pdf](./report.pdf)
 - **Notebooks:** [part_A.ipynb](./part_A.ipynb) · [part_B.ipynb](./part_B.ipynb)
 
